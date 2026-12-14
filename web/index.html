@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Path tracer</title>
+    <style>
+        html, body {
+            margin: 0;
+            height: 100%;
+            overflow: hidden;
+            background: #000;
+            font: 13px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace;
+            color: #eee;
+        }
+        #canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+        #stats {
+            position: fixed;
+            top: 10px;
+            left: 10px;
+            padding: 8px 10px;
+            background: rgba(20, 20, 24, 0.6);
+            border-radius: 4px;
+            user-select: none;
+        }
+        #stats-gpu { color: #888; }
+        #stats hr { border: none; border-top: 1px solid #444; margin: 6px 0; }
+        #error {
+            position: fixed;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            text-align: center;
+            background: #200;
+            color: #f88;
+        }
+        #error[hidden] { display: none; }
+    </style>
+</head>
+<body>
+    <canvas id="canvas"></canvas>
+    <div id="stats">
+        <div id="stats-fps">&ndash; FPS</div>
+        <div id="stats-size"></div>
+        <div id="stats-gpu"></div>
+        <hr>
+        <label><input type="checkbox" id="pause"> Pause</label>
+    </div>
+    <div id="error" hidden></div>
+    <script type="module" src="main.js"></script>
+</body>
+</html>
